@@ -1,0 +1,22 @@
+CREATE TABLE transactions (
+  transaction_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  category_id INT UNSIGNED NOT NULL,
+  budget_id INT UNSIGNED NULL,
+  transaction_type ENUM('income','expense') NOT NULL,
+  amount DECIMAL(15,2) NOT NULL,
+  description TEXT NOT NULL,
+  transaction_date DATE NOT NULL,
+  status ENUM('pending_president','pending_auditor','pending_adviser','approved','rejected') NOT NULL DEFAULT 'pending_president',
+  rejection_reason TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_transactions_user (user_id),
+  INDEX idx_transactions_category (category_id),
+  INDEX idx_transactions_budget (budget_id),
+  INDEX idx_transactions_date (transaction_date),
+  INDEX idx_transactions_status (status),
+  CONSTRAINT fk_transactions_user FOREIGN KEY (user_id) REFERENCES users(user_id),
+  CONSTRAINT fk_transactions_category FOREIGN KEY (category_id) REFERENCES categories(category_id),
+  CONSTRAINT fk_transactions_budget FOREIGN KEY (budget_id) REFERENCES budgets(budget_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
